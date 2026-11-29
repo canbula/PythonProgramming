@@ -1,4 +1,3 @@
-import functools
 import time
 import tracemalloc
 
@@ -9,7 +8,6 @@ def performance(fn):
     The statistics of all decorated functions are saved in its attributes.
     """
 
-    @functools.wraps(fn)
     def wrapper(*args, **kwargs):
         # shortcut: a decorated function calling another one under-reports
         # memory because tracemalloc is global, keep calls flat to stay exact
@@ -23,6 +21,9 @@ def performance(fn):
             performance.counter += 1
             tracemalloc.stop()
 
+    # copy the metadata by hand instead of functools.wraps
+    wrapper.__name__ = fn.__name__
+    wrapper.__doc__ = fn.__doc__
     return wrapper
 
 
