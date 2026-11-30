@@ -1,9 +1,8 @@
 import time
 import tracemalloc
-from functools import wraps
+
 
 def performance(func):
-    @wraps(func)
     def wrapper(*args, **kwargs):
         performance.counter += 1
 
@@ -21,7 +20,14 @@ def performance(func):
 
         return result
 
+    wrapper.__name__ = func.__name__
+    wrapper.__doc__ = func.__doc__
+    wrapper.__module__ = func.__module__
+    wrapper.__qualname__ = func.__qualname__
+    wrapper.__annotations__ = func.__annotations__
+
     return wrapper
+
 
 performance.counter = 0
 performance.total_time = 0.0
