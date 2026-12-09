@@ -1,10 +1,9 @@
-import functools
 import time
 import tracemalloc
 
 
 def performance(fn):
-    @functools.wraps(fn)
+
     def wrapper(*args, **kwargs):
         performance.counter += 1
         was_tracing = tracemalloc.is_tracing()
@@ -22,9 +21,12 @@ def performance(fn):
             if not was_tracing:
                 tracemalloc.stop()
 
+
+    wrapper.__name__ = fn.__name__
+    wrapper.__doc__ = fn.__doc__
     return wrapper
 
 
 performance.counter = 0
-performance.total_time = 0
+performance.total_time = 0.0
 performance.total_mem = 0
