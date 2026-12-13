@@ -1,11 +1,9 @@
-from functools import wraps
 from time import perf_counter
 import tracemalloc
 
 
 def performance(function):
     """Measure calls, elapsed time and peak traced memory."""
-    @wraps(function)
     def wrapper(*args, **kwargs):
         owns_tracing = not tracemalloc.is_tracing()
         if owns_tracing:
