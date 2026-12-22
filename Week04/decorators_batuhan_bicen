@@ -1,0 +1,36 @@
+import time
+import tracemalloc
+from functools import wraps
+
+
+def performance(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        started = not tracemalloc.is_tracing()
+
+        if started:
+            tracemalloc.start()
+
+        before = tracemalloc.get_traced_memory()[0]
+        start = time.perf_counter()
+
+        try:
+            return func(*args, **kwargs)
+
+        finally:
+            performance.total_time += time.perf_counter() - start
+
+            after = tracemalloc.get_traced_memory()[0]
+            performance.total_mem += max(0, after - before)
+
+            performance.counter += 1
+
+            if started:
+                tracemalloc.stop()
+
+    return wrapper
+
+
+performance.counter = 0
+performance.total_time = 0.0
+performance.total_mem = 0
