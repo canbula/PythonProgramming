@@ -19,11 +19,16 @@ def performance(func):
 
         end_time = time.perf_counter()
 
-        current, peak = tracemalloc.get_traced_memory()
+        _, peak = tracemalloc.get_traced_memory()
+        elapsed = end_time - start_time
+        memory_used = max(0, peak - before)
 
         wrapper.counter += 1
-        wrapper.total_time += end_time - start_time
-        wrapper.total_mem += max(0, peak - before)
+        wrapper.total_time += elapsed
+        wrapper.total_mem += memory_used
+        performance.counter += 1
+        performance.total_time += elapsed
+        performance.total_mem += memory_used
 
         return result
 
@@ -34,14 +39,6 @@ def performance(func):
     return wrapper
 
 
-# Example function
-@performance
-def calculate():
-    numbers = [i for i in range(1000)]
-    return sum(numbers)
-
-
-print(calculate())
-print("Counter:", calculate.counter)
-print("Total time:", calculate.total_time)
-print("Total memory:", calculate.total_mem)
+performance.counter = 0
+performance.total_time = 0.0
+performance.total_mem = 0
