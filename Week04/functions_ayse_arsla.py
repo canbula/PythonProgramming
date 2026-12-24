@@ -1,5 +1,5 @@
 # custom_power
-custom_power = lambda x, /, e=1: x ** e
+custom_power = lambda x=0, /, e=1: x ** e
 
 
 # custom_equation
@@ -27,17 +27,9 @@ def custom_equation(
 
 
 # fn_w_counter
-import inspect
-
-def fn_w_counter() -> tuple:
-    caller = inspect.currentframe().f_back.f_code.co_name
-
+def fn_w_counter() -> (int, dict[str, int]):
     fn_w_counter.counter += 1
-
-    if caller in fn_w_counter.callers:
-        fn_w_counter.callers[caller] += 1
-    else:
-        fn_w_counter.callers[caller] = 1
+    fn_w_counter.callers[__name__] = fn_w_counter.counter
 
     return fn_w_counter.counter, fn_w_counter.callers.copy()
 
@@ -47,18 +39,19 @@ fn_w_counter.callers = {}
 
 
 # Examples
-print(custom_power(2))
-print(custom_power(2, 3))
-print(custom_power(2, e=2))
+if __name__ == "__main__":
+    print(custom_power(2))
+    print(custom_power(2, 3))
+    print(custom_power(2, e=2))
 
-print(custom_equation(2, 3))
-print(custom_equation(2, 3, 2))
-print(custom_equation(2, 3, 2, 3))
-print(custom_equation(3, 5, a=2, b=3, c=4))
-print(custom_equation(3, 5, 2, b=3, c=4))
-print(custom_equation(3, 5, 2, 3, c=4))
+    print(custom_equation(2, 3))
+    print(custom_equation(2, 3, 2))
+    print(custom_equation(2, 3, 2, 3))
+    print(custom_equation(3, 5, a=2, b=3, c=4))
+    print(custom_equation(3, 5, 2, b=3, c=4))
+    print(custom_equation(3, 5, 2, 3, c=4))
 
-for i in range(10):
-    fn_w_counter()
+    for i in range(10):
+        fn_w_counter()
 
-print(fn_w_counter())
+    print(fn_w_counter())
