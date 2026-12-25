@@ -1,10 +1,8 @@
 import time
 import tracemalloc
-from functools import wraps
 
 
 def performance(func):
-    @wraps(func)
     def wrapper(*args, **kwargs):
         start = time.perf_counter()
         was_tracing = tracemalloc.is_tracing()
@@ -22,6 +20,8 @@ def performance(func):
             performance.total_mem += peak - start_mem
             performance.total_time += time.perf_counter() - start
 
+    wrapper.__name__ = func.__name__
+    wrapper.__doc__ = func.__doc__
     return wrapper
 
 
