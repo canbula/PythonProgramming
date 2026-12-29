@@ -13,8 +13,8 @@ class Emails(list):
     def validate(email):
         if not isinstance(email, str):
             raise ValueError(f"Email must be a string: {email!r}")
-        # There must be exactly one @ and no spaces in the address.
-        if email.count("@") != 1 or " " in email:
+        # There must be exactly one @ and no whitespace in the address.
+        if email.count("@") != 1 or any(char.isspace() for char in email):
             raise ValueError(f"Invalid email address: {email!r}")
         username, domain = email.split("@")
         # The domain needs a dot, and no part of it can be empty.
