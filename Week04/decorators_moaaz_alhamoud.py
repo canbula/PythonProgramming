@@ -1,12 +1,10 @@
 import time
 import tracemalloc
-from functools import wraps
 
 
 def performance(func):
     """Measure the running time and the peak memory usage of a function."""
 
-    @wraps(func)
     def wrapper(*args, **kwargs):
         tracemalloc.start()
         start_time = time.perf_counter()
